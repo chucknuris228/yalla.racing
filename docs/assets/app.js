@@ -106,8 +106,8 @@ body:function(){
   ["arm","rect",{x:40,y:84,width:22,height:62,rx:10}],["arm","rect",{x:138,y:84,width:22,height:62,rx:10}],
   ["forearm","rect",{x:30,y:150,width:22,height:70,rx:10}],["forearm","rect",{x:148,y:150,width:22,height:70,rx:10}],
   ["leg","rect",{x:70,y:236,width:26,height:140,rx:12}],["leg","rect",{x:104,y:236,width:26,height:140,rx:12}]];
- svg.appendChild(N("circle",{cx:100,cy:36,r:24,fill:"none",stroke:css("--fg"),"stroke-width":1.5,opacity:.5}));
- svg.appendChild(N("rect",{x:68,y:184,width:64,height:52,rx:14,fill:"none",stroke:css("--fg"),"stroke-width":1.5,opacity:.5}));
+ svg.appendChild(N("circle",{cx:100,cy:36,r:22,fill:"none",stroke:"currentColor","stroke-width":2,opacity:.6}));
+ svg.appendChild(N("rect",{x:68,y:184,width:64,height:52,rx:14,fill:"none",stroke:"currentColor","stroke-width":2,opacity:.6}));
  Z.forEach(function(z){var e=N(z[1],Object.assign({"class":"z","data-z":z[0]},z[2]));svg.appendChild(e);
   e.addEventListener("click",function(){cur=z[0];svg.querySelectorAll(".z").forEach(function(q){q.classList.toggle("on",q.dataset.z==cur)});upd()})});
  function upd(){out.textContent=cm.value;zl.textContent=cur?t(zn[cur])+" · ~"+cm.value+" см":t(X.bd_pick);if(cur)GS="Место для тату: "+zn[cur][0]+", размер ~"+cm.value+" см"}
