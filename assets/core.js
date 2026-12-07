@@ -4,7 +4,7 @@ var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){retu
 window.$=$;window.$$=$$;
 /* ---- i18n: element text = RU, data-kz = KZ ---- */
 var L=localStorage.getItem("lang")||"ru";window.LANG=function(){return L};
-function applyLang(){$$("[data-kz]").forEach(function(e){if(e.dataset.ru==null)e.dataset.ru=e.innerHTML;e.innerHTML=L=="kz"?e.dataset.kz:e.dataset.ru});
+function applyLang(){$$("[data-ru]:not([data-kz])").forEach(function(e){e.dataset.kz=e.innerHTML});$$("[data-kz]").forEach(function(e){if(e.dataset.ru==null)e.dataset.ru=e.innerHTML;e.innerHTML=L=="kz"?e.dataset.kz:e.dataset.ru});
  $$("[data-ph-kz]").forEach(function(e){if(e.dataset.phRu==null)e.dataset.phRu=e.placeholder;e.placeholder=L=="kz"?e.dataset.phKz:e.dataset.phRu});
  $$("[data-lang]").forEach(function(b){b.classList.toggle("on",b.dataset.lang==L)});document.documentElement.lang=L=="kz"?"kk":"ru";
  if(window.onLang)window.onLang(L)}
